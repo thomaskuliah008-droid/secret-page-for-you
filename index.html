@@ -5,16 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Untuk Kamu, Spesial 💖</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Google Fonts biar tulisan lebih romantis -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <!-- Wadah untuk efek hati melayang di latar belakang -->
   <div id="hearts-container" aria-hidden="true"></div>
 
-  <main class="card">
+  <!-- Layar kunci / password -->
+  <section id="lock-screen" class="card">
+    <p class="badge">🔐 Halaman Terkunci</p>
+    <h1 class="title">Masukkan Kode</h1>
+    <p class="subtitle">
+      Petunjuk: tanggal spesial kita berdua, cukup <strong>6</strong> angka kok.
+    </p>
+
+    <form id="unlock-form" class="lock-form">
+      <input
+        id="passcode-input"
+        type="password"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="Ketik kode password..."
+        required
+      />
+      <button type="submit">Buka Halaman 💌</button>
+    </form>
+
+    <p id="lock-error" class="error" aria-live="polite"></p>
+  </section>
+
+  <!-- Konten utama (tersembunyi sampai kode benar) -->
+  <main id="main-content" class="card hidden">
+    <button id="lock-btn" class="ghost-btn" type="button">Kunci Lagi 🔒</button>
     <p class="badge">✨ Kejutan Kecil Untukmu</p>
     <h1 class="title">Hai, Sayang...</h1>
     <p class="subtitle">
@@ -23,7 +46,6 @@
 
     <button id="open-btn" type="button">Buka Pesan Rahasia 💌</button>
 
-    <!-- Pesan rahasia yang awalnya disembunyikan -->
     <section id="surprise-box" class="surprise hidden">
       <h2>Terima kasih sudah ada di hidupku ❤️</h2>
       <p>

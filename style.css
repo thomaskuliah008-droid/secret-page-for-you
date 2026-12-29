@@ -49,7 +49,7 @@ body {
   width: 100%;
   max-width: 520px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(10px);
   padding: 40px 28px;
   border-radius: 24px;
@@ -84,6 +84,30 @@ body {
   margin-bottom: 24px;
 }
 
+.lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input[type="password"] {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #f9a8d4;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+  color: #4a1525;
+  outline: none;
+}
+
+input[type="password"]:focus {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.12);
+}
+
 button {
   background: linear-gradient(135deg, #ec4899, #e11d48);
   color: #ffffff;
@@ -103,17 +127,52 @@ button:hover {
   box-shadow: 0 14px 28px rgba(225, 29, 72, 0.38);
 }
 
-button:active {
-  transform: translateY(0);
+.ghost-btn {
+  background: #fce7f3;
+  color: #be185d;
+  box-shadow: none;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+}
+
+.ghost-btn:hover {
+  background: #fbcfe8;
+  box-shadow: none;
+}
+
+.error {
+  margin-top: 12px;
+  min-height: 1.4em;
+  color: #be123c;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .surprise {
   margin-top: 24px;
-  padding: 20px;
+  padding: 0 20px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(10px) scale(0.98);
   border-radius: 16px;
   background: #fff1f5;
-  border: 1px dashed #f472b6;
-  animation: fadeIn 0.6s ease;
+  border: 1px dashed transparent;
+  transition:
+    max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.45s ease,
+    border-color 0.4s ease;
+}
+
+.surprise.is-open {
+  padding: 20px;
+  max-height: 520px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  border-color: #f472b6;
 }
 
 .surprise h2 {
@@ -148,4 +207,45 @@ button:active {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Transisi smooth untuk kartu */
+.card {
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Efek keluar saat layar kunci ditutup */
+.card.fade-out {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.96);
+  pointer-events: none;
+}
+
+/* Efek masuk saat halaman utama muncul */
+.card.fade-in {
+  animation: cardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Efek getar ringan kalau kode password salah */
+.card.shake {
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
 }
