@@ -1,5 +1,5 @@
 // Ganti kode ini sesuai keinginanmu (contoh: "1402" atau "sayang")
-const SECRET_PASSCODE = "010122";
+const SECRET_PASSCODE = "01012022";
 const STORAGE_KEY = "secret_page_unlocked";
 
 const lockScreen = document.getElementById("lock-screen");

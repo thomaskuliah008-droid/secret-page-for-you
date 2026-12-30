@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foto &amp; Kenangan Kita 💖</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="gallery-page">
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <main class="card gallery-card">
+    <div class="top-actions">
+      <a class="ghost-link" href="index.html">← Kembali</a>
+      <span class="badge badge-inline">📸 Album Kita</span>
+    </div>
+
+    <h1 class="title">Foto &amp; Kenangan</h1>
+    <p class="subtitle">
+      Beberapa momen kecil yang selalu bikin aku senyum tiap diingat.
+    </p>
+
+    <section class="gallery-grid" aria-label="Galeri Foto Kenangan">
+      <figure class="photo-item">
+        <img src="img/foto1.jpg" alt="Kenangan pertama kita" loading="lazy" />
+        <figcaption>Momen pertama yang nggak terlupakan 💗</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/foto2.jpg" alt="Foto bersama kedua" loading="lazy" />
+        <figcaption>Hari yang seru banget bareng kamu ✨</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/foto3.jpg" alt="Foto bersama ketiga" loading="lazy" />
+        <figcaption>Ketawa terus tiap di dekatmu 🥺</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/foto4.jpg" alt="Foto bersama keempat" loading="lazy" />
+        <figcaption>Semoga masih banyak foto selanjutnya 💖</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <!-- Modal / Lightbox saat foto diklik -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup foto">✕</button>
+    <img id="lightbox-img" src="" alt="Perbesar foto kenangan" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script>
+    // Efek hati melayang tetap jalan di halaman kenangan
+    const heartsContainer = document.getElementById("hearts-container");
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = ["❤️", "💖", "💗", "💕"][Math.floor(Math.random() * 4)];
+      heart.style.left = `${Math.random() * 100}vw`;
+      heart.style.fontSize = `${14 + Math.random() * 18}px`;
+      const duration = 5 + Math.random() * 5;
+      heart.style.animationDuration = `${duration}s`;
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+    setInterval(createHeart, 800);
+
+    // Lightbox klik foto untuk memperbesar
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    document.querySelectorAll(".photo-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        const caption = item.querySelector("figcaption");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = caption ? caption.textContent : "";
+        lightbox.classList.remove("hidden");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  </script>
+</body>
+</html>
