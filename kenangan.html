@@ -19,29 +19,58 @@
     </div>
 
     <h1 class="title">Foto &amp; Kenangan</h1>
+    <br>
     <p class="subtitle">
-      Beberapa momen kecil yang selalu bikin aku senyum tiap diingat.
+      Beberapa momen kecil yang selalu bikin aku senyum tiap diingat. 
+    </p>
+    <p>
+      💗 Dan maaf kalau aku salah tanggalnya ya 💗
     </p>
 
     <section class="gallery-grid" aria-label="Galeri Foto Kenangan">
       <figure class="photo-item">
-        <img src="img/foto1.jpg" alt="Kenangan pertama kita" loading="lazy" />
-        <figcaption>Momen pertama yang nggak terlupakan 💗</figcaption>
+        <img src="img/IMG-20230219-WA0009.jpg" alt="Kenangan 19 Februari 2023" loading="lazy" />
+        <figcaption>19 Feb 2023 — Awal-awal bareng kamu 💗</figcaption>
       </figure>
 
       <figure class="photo-item">
-        <img src="img/foto2.jpg" alt="Foto bersama kedua" loading="lazy" />
-        <figcaption>Hari yang seru banget bareng kamu ✨</figcaption>
+        <img src="img/IMG_20220216_125009.jpg" alt="Kenangan Natal 25 Desember 2023" loading="lazy" />
+        <figcaption>16 Feb 2022 — Gelang couple pertama kita ✨</figcaption>
       </figure>
 
       <figure class="photo-item">
-        <img src="img/foto3.jpg" alt="Foto bersama ketiga" loading="lazy" />
-        <figcaption>Ketawa terus tiap di dekatmu 🥺</figcaption>
+        <img src="img/IMG20241110131548.jpg" alt="Kenangan 10 November 2024" loading="lazy" />
+        <figcaption>10 Nov 2024 — Ikut nonton bazar 🌷</figcaption>
       </figure>
 
       <figure class="photo-item">
-        <img src="img/foto4.jpg" alt="Foto bersama keempat" loading="lazy" />
-        <figcaption>Semoga masih banyak foto selanjutnya 💖</figcaption>
+        <img src="img/IMG20241224205924.jpg" alt="Kenangan Malam Natal 24 Desember 2024" loading="lazy" />
+        <figcaption>24 Des 2024 — Malam Natal sama kamu 🎄</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/IMG-20250525-WA0015.jpg" alt="Kenangan 25 Mei 2025" loading="lazy" />
+        <figcaption>25 Mei 2025 — Akhirnya kamu Krisma 🤍</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/IMG-20251224-WA0021.jpg" alt="Kenangan Malam Natal 24 Desember 2025" loading="lazy" />
+        <figcaption>24 Des 2025 — Tetap sama, tetap sayang 💖</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/IMG20260404214335.jpg" alt="Kenangan 4 April 2026" loading="lazy" />
+        <figcaption>4 Apr 2026 — Momen manis di tengah tahun 🌸</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/IMG2024111013154823.jpg" alt="Kenangan Malam Natal 24 Desember 2026" loading="lazy" />
+        <figcaption>17 Juni 2026 - Nonton wayang bareng 💖</figcaption>
+      </figure>
+
+      <figure class="photo-item">
+        <img src="img/IMG-20261224-WA0019.jpg" alt="Selfie berdua di luar ruangan" loading="lazy" />
+        <figcaption>24 Des 2026 — Sampai di sini masih bareng 🥺</figcaption>
       </figure>
     </section>
   </main>
@@ -96,6 +125,41 @@
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+
+    // Transisi halus antar halaman (index <-> kenangan)
+    (function () {
+      const body = document.body;
+      body.classList.add("page-enter");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          body.classList.add("page-ready");
+          body.classList.remove("page-enter");
+        });
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          body.classList.remove("page-leave");
+          body.classList.add("page-ready");
+        }
+      });
+
+      document.querySelectorAll("a.ghost-link[href]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href.startsWith("#") || link.target === "_blank") return;
+
+          e.preventDefault();
+          body.classList.remove("page-ready");
+          body.classList.add("page-leave");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 280);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
