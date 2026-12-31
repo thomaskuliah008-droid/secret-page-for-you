@@ -12,7 +12,8 @@ body {
   background: radial-gradient(circle at top, #ffe4ec 0%, #fbcfe8 45%, #f472b6 100%);
   color: #4a1525;
   padding: 24px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   position: relative;
 }
 
@@ -191,7 +192,7 @@ button:hover {
 
 .surprise.is-open {
   padding: 20px;
-  max-height: 520px;
+  max-height: 2000px;
   opacity: 1;
   transform: translateY(0) scale(1);
   border-color: #f472b6;

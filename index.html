@@ -9,44 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
 </head>
-
-<script>
-  (function () {
-    const body = document.body;
-    body.classList.add("page-enter");
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        body.classList.add("page-ready");
-        body.classList.remove("page-enter");
-      });
-    });
-
-    // Kalau user pakai tombol Back browser (bfcache)
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) {
-        body.classList.remove("page-leave");
-        body.classList.add("page-ready");
-      }
-    });
-
-    // Intercept klik link navigasi antar halaman
-    document.querySelectorAll("a.ghost-link[href]").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        const href = link.getAttribute("href");
-        if (!href || href.startsWith("#") || link.target === "_blank") return;
-
-        e.preventDefault();
-        body.classList.remove("page-ready");
-        body.classList.add("page-leave");
-
-        setTimeout(() => {
-          window.location.href = href;
-        }, 280);
-      });
-    });
-  })();
-</script>
 <body>
   <div id="hearts-container" aria-hidden="true"></div>
 
@@ -55,7 +17,7 @@
     <p class="badge">🔐 Halaman Terkunci</p>
     <h1 class="title">Masukkan Kode</h1>
     <p class="subtitle">
-      Petunjuk: tanggal jadian kita berdua, cukup <strong>8</strong> angka kok. Jangan bilang kamu lupa ya~
+      Petunjuk: tanggal aku nembak kamu, cukup <strong>8</strong> angka kok. Jangan bilang kamu lupa ya ✨
     </p>
 
     <form id="unlock-form" class="lock-form">
@@ -74,7 +36,7 @@
   </section>
 
   <!-- Konten utama (tersembunyi sampai kode benar) -->
-<main id="main-content" class="card hidden">
+  <main id="main-content" class="card hidden">
     <div class="top-actions">
       <a class="ghost-link" href="kenangan.html">Foto &amp; Kenangan 🖼️</a>
       <button id="lock-btn" class="ghost-btn" type="button">Kunci Lagi 🔒</button>
@@ -82,8 +44,12 @@
 
     <p class="badge">✨ Kejutan Kecil Untukmu</p>
     <h1 class="title">Hai, Sayang...</h1>
+    <br>
     <p class="subtitle">
       Aku bikin halaman kecil ini khusus buat kamu. Ada satu pesan singkat yang pengen aku sampaikan hari ini.
+    </p>
+    <p class="subtitle">
+      Ada <strong>pesan</strong>, dan <strong>album foto</strong> kenangan kita nih selama lima tahun ini. Semoga kamu suka ya.
     </p>
 
     <button id="open-btn" type="button">Buka Pesan Rahasia 💌</button>
@@ -92,11 +58,49 @@
       <h2>Terima kasih sudah ada di hidupku ❤️</h2>
       <p>
         Setiap hari bareng kamu selalu jadi bagian favoritku. Semoga kita bisa terus tumbuh bareng, saling jaga, dan bikin lebih banyak kenangan indah ke depannya.
+        Kamu selalu kasih aku banyak barang, makanan, effort banget ya? Hehe, maaf aku cuman bikinin ini aja dan nggak se-effort kamu. Ini udah tahun 2027, sebentar lagi kamu kuliah loh, semangat ya sayang~
       </p>
       <p class="signature">— Dari seseorang yang selalu sayang kamu</p>
     </section>
   </main>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const body = document.body;
+      body.classList.add("page-enter");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          body.classList.add("page-ready");
+          body.classList.remove("page-enter");
+        });
+      });
+
+      // Kalau user pakai tombol Back browser (bfcache)
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          body.classList.remove("page-leave");
+          body.classList.add("page-ready");
+        }
+      });
+
+      // Intercept klik link navigasi antar halaman
+      document.querySelectorAll("a.ghost-link[href]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href.startsWith("#") || link.target === "_blank") return;
+
+          e.preventDefault();
+          body.classList.remove("page-ready");
+          body.classList.add("page-leave");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 280);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
