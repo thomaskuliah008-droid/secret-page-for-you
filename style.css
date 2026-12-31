@@ -397,3 +397,31 @@ body.page-leave {
   transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
+
+/* ===== Halaman Curhatan (Kotak Surat) ===== */
+.confession-card {
+  max-width: 680px;
+}
+
+.letter-box {
+  text-align: left;
+  background: #fff1f5;
+  border: 1px dashed #f472b6;
+  border-radius: 18px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.letter-box p {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: #5c1a30;
+  white-space: pre-line;
+}
+
+.letter-box .signature {
+  margin-top: 6px;
+  text-align: right;
+}

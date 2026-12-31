@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curhatan Buat Kamu 💌</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="gallery-page">
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <main class="card confession-card">
+    <div class="top-actions">
+      <a class="ghost-link" href="index.html">← Kembali</a>
+      <a class="ghost-link" href="kenangan.html">Foto &amp; Kenangan 🖼️</a>
+    </div>
+
+    <span class="badge badge-inline">💌 Ruang Curhat</span>
+    <h1 class="title">Curhatan Kecil</h1>
+    <p class="subtitle">
+      Ada beberapa hal yang pengen aku tulis pelan-pelan buat kamu.
+    </p>
+
+    <article class="letter-box">
+      <p>
+        Makasih banyak udah nemenin bahkan sampai lima tahun loh ya, semoga kita awet trus yaa? Awet dong, masa enggak? Ehee~
+      </p>
+      <p>
+        Aku minta maaf juga, kamu sering banget beliin aku sesuatu, hadiah? Makanan? Barang? Padahal aku aja nggak minta loh, tapi kamu effort banget beliin itu. Hehe, makasih ya?
+      </p>
+      <p>
+        Ini udah 2027, kita udah 5 tahun loh, woah lama ya? Bentar lagi kamu kuliah, aku juga bakal makin sibuk kuliahnya. Jadi... Semangat ya? Katanya kamu mau incar PTN di Jogja kan?? Aku tunggu kabarnya ya!
+      </p>
+      <p class="signature">— Dari seseorang yang selalu sayang kamu </p>
+    </article>
+  </main>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts-container");
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = ["❤️", "💖", "💗", "💕"][Math.floor(Math.random() * 4)];
+      heart.style.left = `${Math.random() * 100}vw`;
+      heart.style.fontSize = `${14 + Math.random() * 18}px`;
+      const duration = 5 + Math.random() * 5;
+      heart.style.animationDuration = `${duration}s`;
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+    setInterval(createHeart, 800);
+
+    (function () {
+      const body = document.body;
+      body.classList.add("page-enter");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          body.classList.add("page-ready");
+          body.classList.remove("page-enter");
+        });
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          body.classList.remove("page-leave");
+          body.classList.add("page-ready");
+        }
+      });
+
+      document.querySelectorAll("a.ghost-link[href]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || href.startsWith("#") || link.target === "_blank") return;
+
+          e.preventDefault();
+          body.classList.remove("page-ready");
+          body.classList.add("page-leave");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 280);
+        });
+      });
+    })();
+  </script>
+</body>
+</html> 
